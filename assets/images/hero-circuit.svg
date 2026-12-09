@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title desc">
+<title id="title">Abstract neural systems illustration</title>
+<desc id="desc">Stylized neural, cardiovascular, and electrophysiological signals connected across a circuit diagram.</desc>
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102c37"/><stop offset="1" stop-color="#07151d"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#72d8cf"/><stop offset="1" stop-color="#f0b66f"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="716" height="556" rx="34" fill="url(#g1)" stroke="#25424c" stroke-width="2"/>
+<g opacity=".25" stroke="#6d8992"><path d="M60 90h600M60 180h600M60 270h600M60 360h600M60 450h600"/><path d="M120 50v460M240 50v460M360 50v460M480 50v460M600 50v460"/></g>
+<g fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round">
+  <path d="M75 155c35 0 38-55 72-55 30 0 35 95 70 95 35 0 42-110 82-110 37 0 34 123 72 123 40 0 37-75 76-75 40 0 36 43 74 43 39 0 45-80 91-80 20 0 34 13 52 35"/>
+  <path d="M75 340c40 0 55-8 73-8 24 0 29 8 50 8 22 0 25-8 48-8 23 0 27 8 48 8 26 0 29-8 52-8 20 0 25 8 46 8 23 0 28-8 52-8 21 0 27 8 50 8 28 0 35-8 70-8 30 0 47 5 70 8"/>
+</g>
+<g fill="#72d8cf"><circle cx="147" cy="100" r="10"/><circle cx="298" cy="85" r="10"/><circle cx="448" cy="133" r="10"/><circle cx="612" cy="96" r="10"/></g>
+<g fill="#f0b66f"><circle cx="198" cy="340" r="8"/><circle cx="346" cy="332" r="8"/><circle cx="494" cy="340" r="8"/></g>
+<g font-family="Arial, sans-serif" fill="#dfe9ec">
+  <text x="72" y="70" font-size="20" letter-spacing="3">NEURAL DYNAMICS</text>
+  <text x="72" y="300" font-size="20" letter-spacing="3">PHYSIOLOGICAL STATE</text>
+  <text x="72" y="500" font-size="16" fill="#8ca5ad">sensorimotor · sleep/wake · autonomic · neuromodulation</text>
+</g>
+<g fill="#0b1922" stroke="#72d8cf" stroke-width="2"><rect x="90" y="395" width="145" height="52" rx="26"/><rect x="285" y="395" width="145" height="52" rx="26"/><rect x="480" y="395" width="145" height="52" rx="26"/></g>
+<g font-family="Arial, sans-serif" font-size="16" fill="#dfe9ec" text-anchor="middle"><text x="162" y="427">RECORD</text><text x="357" y="427">UNDERSTAND</text><text x="552" y="427">MODULATE</text></g>
+<path d="M235 421h50M430 421h50" stroke="#6d8992" stroke-width="2"/>
+</svg>

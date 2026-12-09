@@ -1,0 +1,14 @@
+---
+layout: default
+title: Notes
+permalink: /blog/
+description: Research notes and essays by Bharadwaj Nandakumar.
+---
+<section class="page-hero"><div class="shell"><p class="eyebrow">Notes & essays</p><h1>Writing</h1><p>A space for research notes, methods, perspectives on neuromodulation, and longer-form explanations of work in systems neuroscience.</p></div></section>
+<section class="shell blog-list">
+{% if site.posts.size > 0 %}
+  {% for post in site.posts %}<article class="post-row"><time>{{ post.date | date: "%B %-d, %Y" }}</time><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.description }}</p></article>{% endfor %}
+{% else %}
+  <div class="empty-state"><p class="eyebrow">Blog-ready</p><h2>This section is intentionally ready for future writing.</h2><p>Add a Markdown file to <code>_posts/</code> using the included template and GitHub Pages will publish it automatically with the same design system.</p></div>
+{% endif %}
+</section>

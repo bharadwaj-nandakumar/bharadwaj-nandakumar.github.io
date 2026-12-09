@@ -1,0 +1,42 @@
+---
+layout: default
+title: Home
+body_class: home home-minimal
+---
+<section class="minimal-home">
+  <div class="shell minimal-home-grid">
+    <div class="minimal-intro">
+      <p class="eyebrow">Systems neuroscientist · neural engineering</p>
+      <h1>Bharadwaj<br>Nandakumar<span>, PhD</span></h1>
+      <p class="minimal-role">Assistant Scientist · The Miami Project to Cure Paralysis · University of Miami</p>
+      <p class="minimal-lead">I study how neural circuits adapt across injury, disease, sleep, and physiological state—and how rehabilitation and neuromodulation can use that plasticity to restore function.</p>
+      <div class="minimal-links">
+        <a href="{{ '/publications/' | relative_url }}">Publications <span>→</span></a>
+        <a href="{{ '/dissertation/' | relative_url }}">Dissertation <span>→</span></a>
+        <a href="{{ '/about/' | relative_url }}">About my work <span>→</span></a>
+        <a href="{{ '/assets/docs/Bharadwaj_Nandakumar_CV.pdf' | relative_url }}" target="_blank">CV <span>↗</span></a>
+        <a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar <span>↗</span></a>
+        <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="mailto:{{ site.email }}">Email <span>↗</span></a>
+      </div>
+    </div>
+    <aside class="minimal-aside minimal-profile" aria-label="Profile and research focus">
+      <img class="home-headshot" src="{{ '/assets/images/profile/bharadwaj-nandakumar.webp' | relative_url }}" alt="Professional portrait of Bharadwaj Nandakumar" width="200" height="300">
+      <div class="focus-rule"></div>
+      <p class="mini-label">Research focus</p>
+      <p>Neural dynamics & plasticity</p>
+      <p>Parkinson's sleep-wake physiology</p>
+      <p>Sensorimotor recovery after SCI</p>
+      <p>Neuromodulation & autonomic control</p>
+    </aside>
+  </div>
+</section>
+<section class="home-note">
+  <div class="shell home-note-inner">
+    <span>Selected work</span>
+    {% assign recent = site.publications | sort: 'date' | reverse %}
+    {% for pub in recent limit:3 %}
+      <a href="{{ pub.url | relative_url }}"><strong>{{ pub.year }}</strong> {{ pub.title }}</a>
+    {% endfor %}
+  </div>
+</section>

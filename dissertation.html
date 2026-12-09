@@ -1,0 +1,98 @@
+---
+layout: default
+title: Dissertation
+permalink: /dissertation/
+description: PhD dissertation by Bharadwaj Nandakumar on trunk sensorimotor cortex, rehabilitation, and functional recovery after spinal cord injury.
+---
+<section class="page-hero dissertation-hero">
+  <div class="shell dissertation-hero-grid">
+    <div>
+      <p class="eyebrow">PhD dissertation · UC Davis · 2021</p>
+      <h1>Role of the trunk sensorimotor cortex in supporting rehabilitation-assisted functional improvement in locomotion after spinal contusion injury</h1>
+      <p class="dissertation-lead">My doctoral work examined how trunk sensorimotor cortex reorganizes after incomplete spinal cord injury, and how physical rehabilitation shapes cortical control of posture and locomotion beyond spontaneous recovery.</p>
+      <div class="hero-actions dissertation-actions">
+        <a class="button button-primary" href="{{ '/assets/docs/Bharadwaj_Nandakumar_Dissertation.pdf' | relative_url }}" target="_blank" rel="noopener">Read dissertation ↗</a>
+        <a class="button button-ghost" href="{{ '/publications/' | relative_url }}">Related publications</a>
+      </div>
+    </div>
+    <figure class="dissertation-cover-wrap">
+      <img src="{{ '/assets/images/dissertation/dissertation-cover.webp' | relative_url }}" alt="Cover page of Bharadwaj Nandakumar's 2021 PhD dissertation">
+      <figcaption>PhD in Biomedical Engineering · University of California, Davis · Advisor: Karen Moxon</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell dissertation-summary-grid">
+    <div>
+      <p class="eyebrow section-kicker">Central question</p>
+      <h2>Does rehabilitation simply amplify spontaneous recovery—or drive a distinct cortical strategy?</h2>
+    </div>
+    <div class="dissertation-prose">
+      <p>The dissertation first established how hindlimb somatosensory information interacts with trunk sensory and motor cortices during postural control. It then compared cortical reorganization after spinal contusion in animals recovering with and without exercise therapy.</p>
+      <p>The work supports a model in which rehabilitation preserves and reshapes lower-trunk cortical control, helping maintain neuronal responsiveness to postural perturbations and locomotor demands.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="shell">
+    <div class="section-head">
+      <div><p class="eyebrow section-kicker">Thesis arc</p><h2>Three linked contributions</h2></div>
+      <p>A progression from foundational circuit organization to injury-driven plasticity and the functional relevance of therapy.</p>
+    </div>
+    <div class="theme-grid dissertation-contributions">
+      <article class="theme-card">
+        <div class="theme-index">01</div>
+        <h3>Map trunk sensorimotor integration</h3>
+        <p>Define how somatosensory inputs from the trunk and hindlimbs are represented and integrated across trunk S1 and M1.</p>
+        <div class="theme-tags">Sensorimotor integration · ICMS · electrophysiology</div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-index">02</div>
+        <h3>Resolve therapy-dependent cortical reorganization</h3>
+        <p>Compare motor-cortical remapping associated with spontaneous recovery against recovery enhanced by treadmill rehabilitation.</p>
+        <div class="theme-tags">SCI · rehabilitation · cortical plasticity</div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-index">03</div>
+        <h3>Connect plasticity to function</h3>
+        <p>Test how reorganized cortical populations encode unexpected postural disturbances and weight-supported stepping after injury.</p>
+        <div class="theme-tags">Postural control · locomotion · single neurons</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dissertation-papers">
+  <div class="shell">
+    <div class="section-head">
+      <div><p class="eyebrow section-kicker">From thesis to papers</p><h2>Selected publications from this research program</h2></div>
+      <p>The dissertation developed into a sequence of peer-reviewed studies on trunk sensorimotor organization, cortical reorganization, and postural control.</p>
+    </div>
+    {% assign linked_slugs = "trunk-sensorimotor-integration,exercise-cortical-reorganization,neural-ensemble-posture" | split: "," %}
+    <div class="feature-grid">
+      {% for slug in linked_slugs %}
+        {% assign pub = site.publications | where_exp: "item", "item.slug == slug" | first %}
+        {% if pub %}
+        <article class="publication-card">
+          <a class="pub-image" href="{{ pub.url | relative_url }}"><img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt }}" loading="lazy"></a>
+          <div class="pub-card-body">
+            <div class="pub-card-top"><span>{{ pub.year }} · {{ pub.venue_short }}</span><span class="role-pill">{{ pub.role_short }}</span></div>
+            <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+            <p>{{ pub.card_summary }}</p>
+            <a class="pub-card-link" href="{{ pub.url | relative_url }}">Read overview →</a>
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="shell dissertation-cta">
+    <div><p class="eyebrow section-kicker">Full document</p><h2>Read the dissertation</h2><p>The complete dissertation is included in this portfolio as a downloadable PDF.</p></div>
+    <a class="button button-primary" href="{{ '/assets/docs/Bharadwaj_Nandakumar_Dissertation.pdf' | relative_url }}" target="_blank" rel="noopener">Open PDF ↗</a>
+  </div>
+</section>

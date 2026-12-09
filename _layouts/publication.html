@@ -1,0 +1,62 @@
+---
+layout: default
+---
+<article class="publication-page">
+  <section class="publication-hero">
+    <div class="shell publication-hero-grid">
+      <div class="publication-hero-copy">
+        <a class="eyebrow back-link" href="{{ '/publications/' | relative_url }}">← All research</a>
+        <div class="pub-meta-row">
+          <span>{{ page.year }}</span><span>·</span><span>{{ page.venue }}</span>
+          {% if page.status %}<span class="status-pill">{{ page.status }}</span>{% endif %}
+        </div>
+        <h1>{{ page.title }}</h1>
+        <p class="pub-authors">{{ page.authors }}</p>
+        <p class="pub-deck">{{ page.summary }}</p>
+        <div class="pub-actions">
+          <a class="button button-primary" href="{{ page.url_external }}" target="_blank" rel="noopener">Read publication <span aria-hidden="true">↗</span></a>
+          {% if page.doi %}<button class="button button-ghost copy-doi" data-copy="{{ page.doi }}">Copy DOI</button>{% endif %}
+        </div>
+      </div>
+      <aside class="publication-facts">
+        <div class="fact"><span>Role</span><strong>{{ page.role }}</strong></div>
+        <div class="fact"><span>Theme</span><strong>{{ page.theme_label }}</strong></div>
+        {% if page.model %}<div class="fact"><span>Model</span><strong>{{ page.model }}</strong></div>{% endif %}
+        {% if page.methods %}<div class="fact"><span>Methods</span><strong>{{ page.methods }}</strong></div>{% endif %}
+      </aside>
+    </div>
+  </section>
+
+  <section class="publication-body shell">
+    <figure class="publication-figure">
+      {% if page.figure contains '://' %}
+        <img src="{{ page.figure }}" alt="{{ page.figure_alt }}" loading="eager" data-fallback="{{ page.figure_fallback | relative_url }}">
+      {% else %}
+        <img src="{{ page.figure | relative_url }}" alt="{{ page.figure_alt }}" loading="eager">
+      {% endif %}
+      <figcaption>
+        <strong>{{ page.figure_label | default: 'Selected figure' }}.</strong> {{ page.figure_caption }}
+        {% if page.figure_credit %}<span>{{ page.figure_credit }}</span>{% endif %}
+      </figcaption>
+    </figure>
+
+    <div class="article-grid">
+      <div class="article-main prose">
+        {{ content }}
+      </div>
+      <aside class="article-side">
+        <div class="side-card">
+          <span class="side-label">Keywords</span>
+          <div class="tag-list">
+            {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+          </div>
+        </div>
+        <div class="side-card citation-card">
+          <span class="side-label">Citation</span>
+          <p>{{ page.citation }}</p>
+          {% if page.doi %}<code>{{ page.doi }}</code>{% endif %}
+        </div>
+      </aside>
+    </div>
+  </section>
+</article>

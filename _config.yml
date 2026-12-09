@@ -1,0 +1,31 @@
+title: "Bharadwaj Nandakumar, PhD"
+description: "Systems neuroscientist working at the intersection of neural dynamics, neuroplasticity, neuromodulation, and autonomic physiology."
+url: ""
+baseurl: ""
+email: "bxn346@med.miami.edu"
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+collections:
+  publications:
+    output: true
+    permalink: /research/:name/
+defaults:
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      layout: publication
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+exclude:
+  - README.md
+  - LICENSE
+  - _inspect
+  - _make_figures.py
+  - vendor
+  - Gemfile.lock
+google_scholar: "https://scholar.google.com/citations?hl=en&user=9QdhwTQAAAAJ&view_op=list_works&sortby=pubdate"
+linkedin: "https://www.linkedin.com/in/bharadwaj-nandakumar-ph-d-b9553b144"

@@ -1,0 +1,61 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+description: Publications and preprints by Bharadwaj Nandakumar in systems neuroscience, spinal cord injury, Parkinson's disease, sleep, and neuromodulation.
+---
+<section class="page-hero publications-hero"><div class="shell"><p class="eyebrow">Research output</p><h1>Publications</h1><p>Systems neuroscience across cortical plasticity, Parkinsonian sleep-wake dynamics, neural biomarkers, vagus nerve stimulation, and autonomic physiology.</p><p class="hero-link"><a href="{{ site.google_scholar }}" target="_blank" rel="noopener">View complete Google Scholar profile ↗</a></p></div></section>
+
+<section class="figure-carousel-section" aria-labelledby="carousel-heading">
+  <div class="shell">
+    <div class="carousel-head">
+      <div><p class="eyebrow section-kicker">Visual index</p><h2 id="carousel-heading">Research in figures</h2></div>
+      <div class="carousel-actions" aria-label="Carousel controls">
+        <button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous publications">←</button>
+        <button type="button" class="carousel-arrow" data-carousel-next aria-label="Next publications">→</button>
+      </div>
+    </div>
+    <div class="publication-carousel" data-carousel tabindex="0">
+      {% assign carousel_pubs = site.publications | sort: 'date' | reverse %}
+      {% for pub in carousel_pubs %}
+      <article class="carousel-slide">
+        <a class="carousel-figure" href="{{ pub.url | relative_url }}">
+          {% if pub.figure contains '://' %}<img src="{{ pub.figure }}" data-fallback="{{ pub.figure_fallback | relative_url }}" alt="{{ pub.figure_alt }}" loading="lazy">{% else %}<img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt }}" loading="lazy">{% endif %}
+        </a>
+        <div class="carousel-caption">
+          <div class="carousel-meta">{{ pub.year }} · {{ pub.venue_short }}</div>
+          <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="shell publication-archive" data-publication-filter>
+  <div class="archive-heading"><div><p class="eyebrow section-kicker">Archive</p><h2>All publications</h2></div><p>Filter by research area or search by title, method, or journal.</p></div>
+  <div class="research-controls">
+    <div class="filter-buttons" aria-label="Filter publications">
+      <button class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-button" data-filter="parkinson" aria-pressed="false">Parkinson’s & sleep</button>
+      <button class="filter-button" data-filter="sci" aria-pressed="false">SCI & plasticity</button>
+      <button class="filter-button" data-filter="neuromod" aria-pressed="false">Neuromodulation & autonomic</button>
+      <button class="filter-button" data-filter="preprint" aria-pressed="false">Preprints</button>
+    </div>
+    <input class="research-search" type="search" placeholder="Search publications…" aria-label="Search publications" data-search>
+  </div>
+  <div class="publication-list">
+    {% assign pubs = site.publications | sort: 'date' | reverse %}
+    {% for pub in pubs %}
+    <article class="publication-row" data-publication-card data-tags="{{ pub.filter_tags | join: ',' }}">
+      <a class="publication-row-thumb" href="{{ pub.url | relative_url }}">{% if pub.figure contains '://' %}<img src="{{ pub.figure }}" data-fallback="{{ pub.figure_fallback | relative_url }}" alt="" loading="lazy">{% else %}<img src="{{ pub.figure | relative_url }}" alt="" loading="lazy">{% endif %}</a>
+      <div class="publication-row-main">
+        <div class="pub-card-top"><span>{{ pub.year }} · {{ pub.venue_short }}</span><span class="role-pill">{{ pub.role_short }}</span></div>
+        <h3><a href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+        <p>{{ pub.card_summary }}</p>
+      </div>
+      <a class="publication-row-link" href="{{ pub.url | relative_url }}" aria-label="Read overview of {{ pub.title }}">→</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
