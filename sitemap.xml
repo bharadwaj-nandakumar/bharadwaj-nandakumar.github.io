@@ -7,6 +7,9 @@ permalink: /sitemap.xml
   <url><loc>{{ site.url }}{{ site.baseurl }}/</loc></url>
   <url><loc>{{ site.url }}{{ site.baseurl }}/research/</loc></url>
   <url><loc>{{ site.url }}{{ site.baseurl }}/about/</loc></url>
+  <url><loc>{{ site.url }}{{ site.baseurl }}/dissertation/</loc></url>
+  <url><loc>{{ site.url }}{{ site.baseurl }}/media/</loc></url>
+  <url><loc>{{ site.url }}{{ site.baseurl }}/toolboxmaps/</loc></url>
   <url><loc>{{ site.url }}{{ site.baseurl }}/blog/</loc></url>
   {% for pub in site.publications %}<url><loc>{{ site.url }}{{ site.baseurl }}{{ pub.url }}</loc></url>{% endfor %}
   {% for post in site.posts %}<url><loc>{{ site.url }}{{ site.baseurl }}{{ post.url }}</loc></url>{% endfor %}
