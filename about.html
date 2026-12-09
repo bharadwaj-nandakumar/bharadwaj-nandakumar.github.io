@@ -16,34 +16,115 @@ description: About Bharadwaj Nandakumar, PhD — systems neuroscientist studying
   </div>
 </section>
 
-<section class="shell journey-section" aria-labelledby="journey-title">
-  <p class="eyebrow">Education &amp; appointments</p>
-  <h2 id="journey-title">Academic journey</h2>
-  <ol class="journey-list">
-    <li class="journey-stop">
-      <time datetime="2009" class="journey-date">2009–2013</time>
-      <span class="journey-logo"><img src="{{ '/assets/images/institutions/amrita.svg' | relative_url }}" alt="" loading="lazy"></span>
-      <div><h3><a href="https://www.amrita.edu/">Amrita Vishwa Vidyapeetham</a></h3><p>B.Tech. in Electronics and Instrumentation Engineering</p></div>
-    </li>
-    <li class="journey-stop">
-      <time datetime="2013" class="journey-date">2013–2018</time>
-      <span class="journey-logo"><img src="{{ '/assets/images/institutions/drexel.svg' | relative_url }}" alt="" loading="lazy"></span>
-      <div><h3><a href="https://drexel.edu/">Drexel University</a></h3><p>M.Sc. in Biomedical Engineering</p></div>
-    </li>
-    <li class="journey-stop">
-      <time datetime="2018" class="journey-date">2018–2021</time>
-      <span class="journey-logo"><img src="{{ '/assets/images/institutions/ucdavis.svg' | relative_url }}" alt="" loading="lazy"></span>
-      <div><h3><a href="https://www.ucdavis.edu/">University of California, Davis</a></h3><p>Ph.D. in Biomedical Engineering · <a class="journey-more" href="{{ '/dissertation/' | relative_url }}">PhD research</a></p></div>
-    </li>
-    <li class="journey-stop">
-      <time datetime="2021" class="journey-date">2021–2023</time>
-      <span class="journey-logo"><img src="{{ '/assets/images/institutions/umn.png' | relative_url }}" alt="" loading="lazy"></span>
-      <div><h3><a href="https://www.umn.edu/">University of Minnesota</a></h3><p>Postdoctoral Associate · Parkinsonism, sleep and neuromodulation</p></div>
-    </li>
-    <li class="journey-stop">
-      <time datetime="2023" class="journey-date">2023–present</time>
-      <span class="journey-logo"><img src="{{ '/assets/images/institutions/miami.png' | relative_url }}" alt="" loading="lazy"></span>
-      <div><h3><a href="https://www.themiamiproject.org/">University of Miami</a></h3><p>Assistant Scientist · The Miami Project to Cure Paralysis</p></div>
-    </li>
-  </ol>
-</section>
+
+<style>
+.aj-live{--paper:#f7f5ef;--ink:#10232d;--muted:#4f666e;--teal:#226f66;--line:#d8d9d2;--light:#e5ede8}
+.aj-live *{box-sizing:border-box}
+.aj-live .context{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;margin-bottom:19px;border-bottom:1px solid var(--line);font-size:.78rem;font-weight:650;color:var(--muted)}
+.aj-live .context strong{letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.aj-live .aj-panel{border:1px solid var(--line);background:#fffdf8;border-radius:18px;padding:clamp(14px,3vw,27px)}
+.aj-live header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.aj-live .kicker{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:730;color:var(--teal);margin:0 0 3px}
+.aj-live #journey-title{font-size:clamp(1.38rem,3vw,2rem);letter-spacing:-.035em;line-height:1.15;margin:0}
+.aj-live .replay{font:inherit;font-size:.77rem;color:var(--teal);background:transparent;border:1px solid var(--line);border-radius:7px;min-height:36px;padding:5px 9px;cursor:pointer}
+.aj-live .replay:hover{background:var(--light)}
+.aj-live .viewport{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-block:12px 9px;margin-top:7px}
+.aj-live .track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(96px,1fr));min-width:480px;margin:0;padding:0;list-style:none}
+.aj-live .rail,.aj-live .rail-fill{position:absolute;top:40px;left:10%;right:10%;height:2px;border-radius:2px;background:var(--line);pointer-events:none}
+.aj-live .rail-fill{background:#70a499;transform-origin:left center}
+.aj-live .track li:not(.rail):not(.rail-fill){position:relative;scroll-snap-align:center}
+.aj-live .stop{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;font:inherit;color:var(--ink);border:0;background:none;padding:0 2px 5px;border-radius:9px;cursor:pointer}
+.aj-live .mark{display:grid;place-items:center;width:58px;height:25px;border-radius:5px;border:1px solid #e2e4df;background:white}
+.aj-live .mark img{width:46px;height:17px;object-fit:contain;display:block}
+.aj-live .mark-pair{grid-template-columns:1fr 1fr;gap:3px;padding:1px 4px}
+.aj-live .mark-pair img{width:20px;height:17px}
+.aj-live .dot{display:block;width:10px;height:10px;margin:11px 0 8px;border-radius:50%;background:#fffdf8;border:2px solid #70a499;z-index:1}
+.aj-live .stop[aria-pressed="true"] .dot{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 3px #cfe3db}
+.aj-live .stop:hover .mark,.aj-live .stop[aria-pressed="true"] .mark{border-color:#8aada1}
+.aj-live .date{color:var(--teal);font-size:.75rem;font-weight:750;font-variant-numeric:tabular-nums}
+.aj-live .school{font-weight:750;font-size:.86rem}
+.aj-live .role{color:var(--muted);font-size:.72rem;line-height:1.2;margin-top:2px}
+.aj-live .detail{min-height:65px;border-top:1px solid var(--line);padding:11px 1px 0;display:flex;justify-content:space-between;gap:1em;align-items:baseline}
+.aj-live .detail strong{display:block;font-size:.88rem}
+.aj-live .detail p{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.aj-live .detail time{font-size:.79rem;font-weight:650;white-space:nowrap;color:var(--teal)}
+.aj-live .hint{margin:8px 0 0;color:var(--muted);font-size:.75rem}
+.aj-live .swipe{display:none}
+.aj-live button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.aj-live .in-motion .rail-fill{animation:aj-live-trace 850ms cubic-bezier(.2,.65,.3,1) both}
+.aj-live .in-motion .stop .mark,.aj-live .in-motion .stop .dot{animation:aj-live-enter 330ms ease-out both;animation-delay:calc(100ms + 138ms * var(--order))}
+@keyframes aj-live-trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aj-live-enter{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:575px){.aj-live .swipe{display:inline}
+.aj-live .detail{display:block;min-height:94px}
+.aj-live .detail time{display:block;margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.aj-live .in-motion .rail-fill,.aj-live .in-motion .stop .mark,.aj-live .in-motion .stop .dot{animation:none}
+.aj-live .replay{display:none}}
+
+
+.aj-live{padding-block:clamp(24px,5vw,54px);border-top:1px solid var(--line)}
+</style>
+<section class="shell aj-live" aria-labelledby="journey-title"><div class="aj-panel">
+ <header><div><p class="kicker">Education &amp; appointments</p><h2 id="journey-title">Academic journey</h2></div><button class="replay" type="button">Replay motion</button></header>
+ <div class="viewport"><ol class="track">
+ <li class="rail" role="presentation" aria-hidden="true"></li><li class="rail-fill" role="presentation" aria-hidden="true"></li>
+ <li style="--order:0"><button type="button" class="stop" aria-pressed="false" aria-label="Amrita Vishwa Vidyapeetham, B.Tech., Aug 2009 – Jul 2013">
+  <span class="mark"><img alt="" src="{{ '/assets/images/institutions/amrita.svg' | relative_url }}"></span>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="date">2009–13</span><span class="school">Amrita</span><span class="role">B.Tech.</span>
+</button></li>
+<li style="--order:1"><button type="button" class="stop" aria-pressed="false" aria-label="Drexel University, M.Sc., Sep 2013 – Jun 2018">
+  <span class="mark"><img alt="" src="{{ '/assets/images/institutions/drexel.svg' | relative_url }}"></span>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="date">2013–18</span><span class="school">Drexel</span><span class="role">M.Sc.</span>
+</button></li>
+<li style="--order:2"><button type="button" class="stop" aria-pressed="false" aria-label="University of California, Davis, Ph.D., Sep 2018 – Sep 2021">
+  <span class="mark"><img alt="" src="{{ '/assets/images/institutions/ucdavis.svg' | relative_url }}"></span>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="date">2018–21</span><span class="school">UC Davis</span><span class="role">Ph.D.</span>
+</button></li>
+<li style="--order:3"><button type="button" class="stop" aria-pressed="false" aria-label="University of Minnesota, Postdoc, Oct 2021 – Oct 2023">
+  <span class="mark"><img alt="" src="{{ '/assets/images/institutions/umn.png' | relative_url }}"></span>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="date">2021–23</span><span class="school">Minnesota</span><span class="role">Postdoc</span>
+</button></li>
+<li style="--order:4"><button type="button" class="stop" aria-pressed="true" aria-label="The Miami Project to Cure Paralysis, University of Miami, Assistant Scientist, Oct 2023 – present">
+  <span class="mark mark-pair"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAABBCAYAAAB7CUL1AAAITklEQVR4nOWcsY/cRBSHv5zS71GCLCUUCxKFtSlSmOY2FQVIRxXEpSDVRUm11yClwlSR0mQrENcEijsUqrsiDU12G1xQ3Mod2SIprFCy/gug8PPe7HhmPPZ6kwv5SSetPW/e2G/evHnvzfNd+mz0Be8i0iToAe+V12GUvfTpt7WpB7rISJMgBhbAi/IvTYJFmgSjur7vnMDSJPgJ+M7Q1AMeSbsV75TA0iTYA/ZryPbTJBjYGi93+kRvEGKTrgGEUTaxkN30ZHcXuGNqeOsFlibBVeBnYEe5lwPjMMpijXzoyfZjW8NbvSRFWDMUYQl6wHcGe9Rbd8y3WmAUmuUSwr7YrRJzT74TW8OFW5Jiiz4HPpJbC+BxGGW5gU7XLBNuAsfy+xXQr6HPKSbCiAslMNmdfqP6UnGaBPfCKDtW7l3zZLvd8DHuuZzYC7MkxR5NMGtADzhKk2C4wUeYAje0SangImnYfeqN8iHnS/XMk+9fNfx+Bc70JW/DxgUmmnNbuXUSRtnMQHrDg91S+8Ioy9MkqKPPgQeO9r8dPpsRG12Ssq2/oAhFyr8zS/hRZ4xLngPP4XNg6BtU+2JjAhOh2MKQfYPQvLZ8i3aqPKbAAXClhhb8HdklNiIwWYY+MdtV5fqVB+tT7XqqXT8Lo2wYRtnY1yY1RWMbJo7gTc636xOqftKnnuy+BMaetDkwqqGxhjRdwVtg4iieUnUWdyj8pKGyBD7CD9vK74WDbgqMurZHbdBkST7E7ln3KBzOEhNPns+V3zOt7ZBi57wmy0xvfyPw0jBPm9RPk2CvzvFTkANPXQQeW/4Ev/DIhp00Cf6toZmGUTYsL3w17KonXROn8l6NYW5jjz5o0acRNrJL1ghiDtwyaOJzE3FDePly66BrT3+h/J6z+gIHwMRhi3S3wmepLfQbjnizQtsGvgLzGSwHHivXeipltgHDbeL3zEI7pYgr1YlYsU8+8FqSni+q26SF1j6s6a/Tl65Ml/h7XQZd2LBTiq1ft0mzJkwsk+Kb83ptaG3Dwii71LDLsMUwX9fkwE4M9+aYwyxTmqexS9JEYFNWT2Z6NbvhhNUD0zZbvtP3C6MsNqR4jg2nRcDyxHstrLMkmy4Xny1fD6ad0IL314JN5sMqzusGXrBrfrVosiT1LXmII2a0ZER/T5PAlsY5NNybc37iY8JLqv7ewEG/NpoIrM2WrL9MH/vSnFCdlFc2e1RCJkDl+YmHfW2NdZbkwIPGJylY4n068JMohPfnBnw4oJnAFtr1dos+LpiCbZ+d1bSU+8AvDcb2xiWfCkTxhUbA7prjzcMosyYXZdvXa7dMgbrebw84MjQdhlF2R6EznTNsN1m+Tg1Lk2CQJsGEIj5bV1hQ71pMDPeO0iR47nJgRaAmTVsetsgS/cpA08g9sgpMyhfPWC9BZ+I7aNGtDzxLk+DE5pqIJtmENqLIlmymekdm5dG6zC34xNYgGdZb2I/cdinqUWOLUf/W0vcR9QcoXqjYMMs6z4GYqhC/d237ok2m7GvpX9lOwUt7NsKuFXMg1u2bw57ZcKPJ6feKhonq6sKaA4Mwysb411cBzrRQn/NT8IUstT11uclEXMG8zEoeR2kSTEr7JloXN3nGplg6rvKw+mBz4Lqyi+hO4tBjjJWg3YAexVLbleeYU2wyv8rM30mT4AFaWaaCHQr7Vgp2o2lq1dMfs6r+urCg6lf5nLo0RRkN7Eut6oTiCO82Rex4iFkopszGAXDPQt8KW7DULt1t2Df4J7OuBvZEqX1HFEUtiB93i8KuujAXM9IpSht2X7s/bVoG1BJTipc/pIF9FEN/Bfgeu+Bi2QDqtKtRnq4UmF6bZTO0XRyFqdgB/gij7I5ozjbnAnTmxsIoy2VjGFAV2lSEWnf4DP5lDQBcluWozkLuCEWe4lf4ZsPXVF/iPvIRgZiAY/nDYB8HVKOBT6m6HqWDq28SdRtQLS5TTcLNbMTyQpO2g6VJcEZVYF+lSfCtJZ7TX3Bb49cDfjD0m1E1MzmF5q4lsC2qrsFkHYYuiFD05V6WmbfBQ8yO7QdUJ+YJzdJNRryJKuofDfdiz77vlz8kirDZKJNdctW6euO1C0y8f92g97UvNmxQc2ZjB91Iu552VVu2RfMT6tZIk+Cq2B1jVsFwz1gyLiFcXfSgIvZ5Ph9sUTXyg66YG3AbOJBdWPe7dgypn0rKukW8OO/Sp9yimk3otcxZ+WAPGMlLm1yXuzX9d7Abehti5bcpczJowIst2bn02a578MaQjEKf4mUfUqSKdFdCr6w2wccZLbFS5WhxXbYb8Fsafd2XcX7G2xKxyp/ii/4nBrqxpGz+xS+ycMWUT7o+bisF9tgw8G9dHVUZjHQuu5Zpq99VaOvCllPcCYFOXAkVW7BU1bHW1qdYOmtB3AU9UzuWcV/SsJ5CQQ5842g/3USZuuqHPaJqy/YlG9pK0yzp4pxVAdoCfXCfa9YVFY+dD9cSS4HJ4Kav7ncpTpKHvkzTJOilSXCCObe+8qIGF+OUImOxjbn+C86zEWD2xzp1JVSYDkFchwhTCo14appd2SjuUpz/mbRy5WBV6TekiP8qfC0Z3UOKT/diS/uUakz8cxhlLw30OWY7+Ff5rPJeL8IoyyvFKGGUHUvVjUloO/JX5t5faW0uGIUlY05q+uooXYvY0r58TgUTimqfnNXJdH47rnxWTZoE142xpKj7NdxZ0L7yYHXCOrAJax20rDebNaSPOc8XHliDbwmSr+NOA9dhCny4Zm7dNmk5r6eg7hsKu/osjLLYtxilzFntU69N5THZg4vw9VkXUOvNvARmYiA/y/+/9Q/UfjLzv8B/0s0SvHCs4fUAAAAASUVORK5CYII="><img alt="" src="data:image/png;base64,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"></span>
+  <span class="dot" aria-hidden="true"></span>
+  <span class="date">2023–now</span><span class="school">Miami</span><span class="role">Assistant Scientist</span>
+</button></li>
+ </ol></div>
+ <div class="detail" aria-live="polite"><div><strong id="institution">The Miami Project to Cure Paralysis, University of Miami</strong><p id="position">Assistant Scientist</p></div><time id="dates" datetime="2023-10">Oct 2023 – present</time></div>
+ <p class="hint"><span class="swipe">Swipe to see more. </span>Select a milestone for exact dates.</p>
+</div></section>
+
+<script>(()=>{
+
+const data=[["Amrita Vishwa Vidyapeetham", "B.Tech. in Electronics and Instrumentation Engineering", "Aug 2009 – Jul 2013"], ["Drexel University", "M.Sc. in Biomedical Engineering", "Sep 2013 – Jun 2018"], ["University of California, Davis", "Ph.D. in Biomedical Engineering", "Sep 2018 – Sep 2021"], ["University of Minnesota", "Postdoctoral Associate", "Oct 2021 – Oct 2023"], ["The Miami Project to Cure Paralysis, University of Miami", "Assistant Scientist", "Oct 2023 – present"]];
+const starts=['2009-08','2013-09','2018-09','2021-10','2023-10'];
+const scope=document.querySelector('.aj-live');
+const timeline=scope.querySelector('.track');
+const buttons=[...timeline.querySelectorAll('.stop')];
+const replay=scope.querySelector('.replay');
+function motion(){timeline.classList.remove('in-motion');void timeline.offsetWidth;timeline.classList.add('in-motion')}
+function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const [title,role,dates]=data[i];
+  document.querySelector('#institution').textContent=title;
+  document.querySelector('#position').textContent=role;
+  const elem=document.querySelector('#dates');
+  elem.textContent=dates;
+  elem.dateTime=starts[i];
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+replay.addEventListener('click',motion);
+const viewport=scope.querySelector('.viewport');
+viewport.scrollLeft=viewport.scrollWidth-viewport.clientWidth;
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){motion();observer.disconnect()}
+ },{threshold:.25});
+ observer.observe(scope);
+}else{motion()}
+
+})();</script>
