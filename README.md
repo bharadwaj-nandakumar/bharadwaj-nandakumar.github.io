@@ -107,9 +107,28 @@ This package includes the approved simplified academic design plus a dedicated D
 
 - Homepage: minimal academic introduction with headshot and profile links
 - Publications: figure carousel + searchable/filterable archive
-- Dissertation: flagship PhD project page with downloadable dissertation and related publications
+- Dissertation: flagship PhD project page with a link to the complete dissertation at UC Davis and related publications
 - About: professional biography and expertise
 - Writing: blog-ready structure
 - Google Scholar and LinkedIn links are configured in `_config.yml`
 
-The dissertation PDF lives at `assets/docs/Bharadwaj_Nandakumar_Dissertation.pdf`.
+The complete dissertation is linked from the official [UC Davis repository](https://escholarship.org/uc/item/8gz994t2). The previous bundled preview is not needed.
+
+
+## Media and academic journey
+
+- Add talks and episodes to `media.html` (the route is `/media/`). For an audio player, use a publisher-hosted HTTPS audio URL from the episode feed and keep a working episode link as a fallback. The Spotify link points to the series; Apple Podcasts and the publisher links open the individual episodes.
+- The academic timeline is at the bottom of `about.html`. These institutional marks identify education and appointments and do not imply endorsement. See the image sources below. They are not part of the site's code license; follow institution brand requirements before public use.
+- This build contains the phone-free CV. If replacing an older public build, clean the Git history separately before making the repository public again.
+
+### Institution image sources
+
+- Amrita Vishwa Vidyapeetham: [official brand page](https://www.amrita.edu/branding/)
+- Drexel University: dragon artwork from the [official university website](https://drexel.edu/)
+- UC Davis: [official university wordmark](https://www.ucdavis.edu/sites/default/files/uc-davis-extended-logo.svg)
+- University of Minnesota: [official wordmark source](https://asr.umn.edu/asr-units-and-teams/one-stop-student-services); the [university restricts use of its marks](https://umarcomm.umn.edu/resources/logo-download)
+- University of Miami: [official university logo](https://cdn.miami.edu/_assets-common/images/system/um-print-logo.png)
+
+## ToolboxMaps
+
+The `/toolboxmaps/` page connects four method families to selected studies. To add a branch, copy a branch in `toolboxmaps.html` and link it to a published portfolio entry. Keep the method description separate from the study example so the link does not imply every listed technique was used in that paper. About now contains the research overview and academic timeline; presentations are on `/media/`.
